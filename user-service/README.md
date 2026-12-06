@@ -52,3 +52,28 @@ The default `local` profile connects to PostgreSQL at `jdbc:postgresql://localho
 ## Development and deployment configurations
 
 The `Makefile` provides Compose targets for development, remote debugging, and running tests in a container (`make dev`, `make debug`, and `make test`). The Swarm stack is defined in `docker-compose-swarm.yml`; it expects an initialized Swarm and externally created `db_username` and `db_password` secrets. Application settings use Spring profiles and environment variables such as `DB_USERNAME`, `DB_PASSWORD`, and `KAFKA_BOOTSTRAP_SERVERS`.
+
+## Run GitHub Actions Locally with `act`
+
+You can use [`act`](https://github.com/nektos/act) to run GitHub Actions workflows locally without pushing changes to GitHub.
+
+**Run User Service CI as a pull request event:**
+
+```bash
+act pull_request \
+  -W .github/workflows/user-service-ci.yml
+```
+
+This simulates a `pull_request` event and executes the corresponding workflow locally using Docker.
+
+**List available workflows and jobs:**
+
+```bash
+act -l
+```
+
+**Notes:**
+- Docker must be running.
+- `act` uses Docker containers to simulate GitHub-hosted runners.
+- Some GitHub-specific features and services may behave differently locally.
+- Local execution does not create an actual GitHub pull request.
