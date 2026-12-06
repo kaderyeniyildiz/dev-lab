@@ -22,7 +22,7 @@ jobs:
   # 1. Detect changes related to User Service
   changes:
     name: Detect Changes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     outputs:
       user-service: ${{ steps.filter.outputs.user-service }}
 
@@ -48,7 +48,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.user-service == 'true' ||
         github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       # 1. Checkout source code
@@ -120,7 +120,7 @@ jobs:
       - changes
       - build-test-scan-push
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Verify CI result
