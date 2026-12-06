@@ -1,4 +1,4 @@
-# dev-lab
+# DevLab – Development Laboratory
 
 `dev-lab` is a personal software engineering learning and experimentation lab. It explores backend development, distributed systems, cloud technologies, DevOps practices, and AI-assisted development through small, independently evolving modules.
 
