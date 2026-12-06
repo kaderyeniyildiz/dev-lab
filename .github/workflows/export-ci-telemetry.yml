@@ -11,6 +11,8 @@ on:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
+  checks: read
 
 jobs:
   export-telemetry:
