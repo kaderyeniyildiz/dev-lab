@@ -42,6 +42,7 @@ public class UserServiceImpl implements UserService {
     public UserDTO getUserById(Long id) {
         User user = userRepository.findById(id)
                                   .orElseThrow(() -> new UserNotFoundException(id));
+        LOGGER.info("Get user for user id: {}", id);
         return toDto(user);
 
     }
