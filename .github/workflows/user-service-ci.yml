@@ -46,7 +46,8 @@ jobs:
   build-test-scan-push:
     name: Build, Test, Scan and Push
     needs: changes
-    if: needs.changes.outputs.user-service == 'true'
+    if: needs.changes.outputs.user-service == 'true' ||
+        github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
 
     steps:
