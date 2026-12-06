@@ -1,0 +1,27 @@
+
+name: Export CI Telemetry
+
+on:
+  workflow_run:
+    workflows:
+      - "User Service CI"
+      - "Weekly Image Security Scan"
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  export-telemetry:
+    name: Export Workflow Trace
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Export to Honeycomb
+        uses: dash0hq/otel-cicd-action@4826b79d63662fa91657272e7711420cb6aea543 # v4.2.0
+        with:
+          otlpEndpoint: grpc://api.honeycomb.io:443/
+          otlpHeaders: ${{ secrets.HONEYCOMB_OTLP_HEADERS }}
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          runId: ${{ github.event.workflow_run.id }}
