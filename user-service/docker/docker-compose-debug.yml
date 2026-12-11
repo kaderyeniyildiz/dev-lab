@@ -8,5 +8,5 @@ services:
       - mvn
       - -Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
       - -f
-      - user-service/pom.xml
+      - pom.xml
       - spring-boot:run

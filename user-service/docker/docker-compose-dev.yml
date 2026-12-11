@@ -3,11 +3,11 @@ services:
   user-service:
     build:
       context: ..
-      dockerfile: user-service/Dockerfile.dev
+      dockerfile: user-service/docker/Dockerfile.dev
 
     image: user-service:dev
 
-    command: mvn -f user-service/pom.xml spring-boot:run
+    command: mvn -f pom.xml spring-boot:run
 
     volumes:
       # Local DevLab source code

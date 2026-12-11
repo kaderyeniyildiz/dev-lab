@@ -1,0 +1,155 @@
+
+version: '3'
+
+vars:
+  CLUSTER_NAME: dev-lab
+  KIND_CONFIG: config/kind-config.yml
+
+tasks:
+  # Kubernetes Cluster
+  cluster:create:
+    desc: Create a three-node Kind cluster
+    cmds:
+      - kind create cluster --name {{.CLUSTER_NAME}} --config {{.KIND_CONFIG}}
+
+  cluster:delete:
+    desc: Delete Kind cluster
+    cmds:
+      - kind delete cluster --name {{.CLUSTER_NAME}}
+
+  cluster:status:
+    desc: Check cluster nodes
+    cmds:
+      - kubectl get nodes
+
+  cluster:context:
+    desc: Show current Kubernetes context
+    cmds:
+      - kubectl config current-context
+
+  # Namespace
+  namespace:apply:
+    desc: Create DevLab namespace
+    cmds:
+      - kubectl apply -f common/namespace.yml
+
+  # Portainer
+  portainer:install:
+    desc: Install or upgrade Portainer using Helm
+    cmds:
+      - helm repo add portainer https://portainer.github.io/k8s/ --force-update
+      - helm repo update
+      - helm upgrade --install portainer portainer/portainer --namespace portainer --create-namespace -f portainer/values.yml
+
+  portainer:forward:
+    desc: Access Portainer locally
+    cmds:
+      - kubectl port-forward -n portainer svc/portainer 19000:9000 19443:9443
+
+  portainer:status:
+    desc: Check Portainer resources
+    cmds:
+      - kubectl get pods,svc -n portainer
+  # https://localhost:19443/#!/1/kubernetes/dashboard
+
+  # Status
+  status:
+    desc: Check DevLab resources
+    cmds:
+      - kubectl get all -n devlab
+
+  # Traefik
+  traefik:install:
+    desc: Install or upgrade Traefik using Helm
+    cmds:
+      - helm repo add traefik https://traefik.github.io/charts --force-update
+      - helm repo update
+      - helm upgrade --install traefik traefik/traefik --namespace traefik --create-namespace -f traefik/values.yml --wait
+
+  traefik:status:
+    desc: Check Traefik resources
+    cmds:
+      - kubectl get pods,svc -n traefik
+
+  traefik:forward:
+    desc: Access Traefik locally
+    cmds:
+      - kubectl port-forward -n traefik svc/traefik 18080:80 18443:443
+
+  # PostgreSQL
+  postgres:deploy:
+    desc: Deploy PostgreSQL to Kubernetes
+    cmds:
+      - kubectl apply -f postgresql/postgres.yml
+
+  postgres:status:
+    desc: Check PostgreSQL resources
+    cmds:
+      - kubectl get pods,pvc,svc -n devlab
+  postgres:forward:
+    desc: Forward PostgreSQL to localhost
+    cmds:
+      - kubectl port-forward -n devlab svc/postgres 5433:5432
+      -
+  # Kafka
+  kafka:deploy:
+    desc: Deploy Kafka to Kubernetes
+    cmds:
+      - kubectl apply -f kafka/kafka.yml
+
+  kafka:status:
+    desc: Check Kafka resources
+    cmds:
+      - kubectl get pods,pvc,svc -n devlab
+
+  # User Service
+  user-service:deploy:
+    desc: Deploy User Service to Kubernetes
+    cmds:
+      - kubectl apply -f user-service/deployment.yml
+      - kubectl apply -f user-service/service.yml
+
+  user-service:status:
+    desc: Check User Service resources
+    cmds:
+      - kubectl get deployment,pods,svc -n devlab
+
+  user-service:logs:
+    desc: Show User Service logs
+    cmds:
+      - kubectl logs -n devlab deployment/user-service -f
+  user-service:forward:
+    desc: Expose User Service locally
+    cmds:
+      - kubectl port-forward -n devlab svc/user-service 8080:8080
+#curl http://localhost:8080/actuator/health
+
+  # Secrets
+  secrets:apply:
+    desc: Apply Kubernetes secrets
+    cmds:
+      - kubectl apply -f postgresql/secret.yml
+
+  # User Service IngressRoute
+  user-service:ingress:
+    desc: Apply User Service IngressRoute
+    cmds:
+      - kubectl apply -f user-service/ingressroute.yml
+
+  # Port Forwarding
+  # user-service:forward:
+  # traefik:forward:
+  # portainer:forward:
+  # postgres:forward
+
+  cluster:stop:
+    desc: Stop all Kind cluster nodes
+    cmds:
+      - docker stop dev-lab-control-plane dev-lab-worker dev-lab-worker2
+
+  cluster:start:
+    desc: Start all Kind cluster nodes
+    cmds:
+      - docker start dev-lab-control-plane dev-lab-worker dev-lab-worker2
+
+  #cluster:status:

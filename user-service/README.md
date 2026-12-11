@@ -51,7 +51,7 @@ The default `local` profile connects to PostgreSQL at `jdbc:postgresql://localho
 
 ## Development and deployment configurations
 
-The `Makefile` provides Compose targets for development, remote debugging, and running tests in a container (`make dev`, `make debug`, and `make test`). The Swarm stack is defined in `docker-compose-swarm.yml`; it expects an initialized Swarm and externally created `db_username` and `db_password` secrets. Application settings use Spring profiles and environment variables such as `DB_USERNAME`, `DB_PASSWORD`, and `KAFKA_BOOTSTRAP_SERVERS`.
+The `Makefile` provides Compose targets for development, remote debugging, and running tests in a container (`make dev`, `make debug`, and `make test`). The Swarm stack is defined in `docker/docker-stack.yml`; it expects an initialized Swarm and externally created `db_username` and `db_password` secrets. Application settings use Spring profiles and environment variables such as `DB_USERNAME`, `DB_PASSWORD`, and `KAFKA_BOOTSTRAP_SERVERS`.
 
 ## GitHub Actions and CI/CD
 
@@ -67,7 +67,7 @@ The build job checks out the repository, sets up Temurin JDK 25 with Maven cachi
 mvn -B -ntp -pl user-service -am clean verify
 ```
 
-This runs the module's tests and Maven Checkstyle check. Checkstyle uses `user-service/config/checkstyle/checkstyle.xml`, checks main sources (not test sources), and fails verification on violations. CI then builds `user-service:ci` from the repository root using `user-service/Dockerfile`, and scans the image with Trivy for HIGH and CRITICAL OS and library vulnerabilities. Unfixed vulnerabilities are ignored; findings at those severities fail the job.
+This runs the module's tests and Maven Checkstyle check. Checkstyle uses `user-service/config/checkstyle/checkstyle.xml`, checks main sources (not test sources), and fails verification on violations. CI then builds `user-service:ci` from the repository root using `docker/Dockerfile`, and scans the image with Trivy for HIGH and CRITICAL OS and library vulnerabilities. Unfixed vulnerabilities are ignored; findings at those severities fail the job.
 
 Only a push to `main` logs in to Docker Hub and publishes the image as both `${DOCKERHUB_USERNAME}/user-service:${GITHUB_SHA}` and `${DOCKERHUB_USERNAME}/user-service:latest`. Pull requests and manual runs still build and scan the image but do not publish it. Configure the repository variable `DOCKERHUB_USERNAME` and secret `DOCKERHUB_TOKEN` for publishing. The workflow grants read access to contents and pull requests.
 

@@ -23,6 +23,12 @@ RUN mkdir -p /app/healthcheck && \
 # ==========================================
 FROM eclipse-temurin:25-jre
 
+# Update OS packages to fix known vulnerabilities
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 # Create non-root user
