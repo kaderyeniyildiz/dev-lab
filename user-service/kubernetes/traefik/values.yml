@@ -1,0 +1,17 @@
+
+providers:
+  kubernetesCRD:
+    enabled: true
+
+  kubernetesIngress:
+    enabled: true
+
+service:
+  spec:
+    type: ClusterIP
+
+log:
+  level: INFO
+
+accessLog:
+  enabled: true

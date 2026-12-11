@@ -1,0 +1,25 @@
+
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.0/.schema/devbox.schema.json",
+  "packages": [
+    "jdk@25",
+    "maven@latest",
+    "kind@latest",
+    "kubectl@latest",
+    "kubernetes-helm@latest",
+    "go-task@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "echo 'Welcome to user-service development environment!'"
+    ],
+    "scripts": {
+      "test": [
+        "mvn test"
+      ],
+      "build": [
+        "mvn clean package"
+      ]
+    }
+  }
+}

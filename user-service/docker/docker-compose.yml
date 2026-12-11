@@ -1,3 +1,4 @@
+name: devlab
 
 services:
   # PostgreSQL
@@ -62,7 +63,7 @@ services:
   user-service:
     build:
       context: ..
-      dockerfile: user-service/Dockerfile
+      dockerfile: user-service/docker/Dockerfile
     image: user-service:1.0.0
     container_name: user-service
     ports:
