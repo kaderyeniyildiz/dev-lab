@@ -1,0 +1,40 @@
+
+version: '3'
+
+tasks:
+  install:
+    desc: Install Trivy Operator into trivy-system namespace
+    cmds:
+      - helm repo add aqua https://aquasecurity.github.io/helm-charts/
+      - helm repo update
+      - |
+        helm upgrade --install trivy-operator aqua/trivy-operator \
+          --namespace trivy-system \
+          --create-namespace \
+          --version 0.39.0
+
+  status:
+    desc: Check Trivy Operator status
+    cmds:
+      - kubectl get pods -n trivy-system
+      - kubectl get vulnerabilityreports.aquasecurity.github.io -A -o wide
+
+  reports:
+    desc: List all Trivy vulnerability reports
+    cmds:
+      - kubectl get vulnerabilityreports -A
+
+  report:
+    desc: Get User Service vulnerability report
+    cmds:
+      - kubectl get vulnerabilityreports.aquasecurity.github.io -n devlab replicaset-user-service-97485b4bf-user-service
+
+  report:yaml:
+    desc: Get User Service vulnerability report in YAML format
+    cmds:
+      - kubectl get vulnerabilityreports.aquasecurity.github.io -n devlab replicaset-user-service-97485b4bf-user-service -o yaml
+
+  uninstall:
+    desc: Uninstall Trivy Operator
+    cmds:
+      - helm uninstall trivy-operator --namespace trivy-system

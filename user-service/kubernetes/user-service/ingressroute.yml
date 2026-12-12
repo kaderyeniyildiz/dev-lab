@@ -12,3 +12,4 @@ spec:
       services:
         - name: user-service
           port: 8080
+          scheme: http
