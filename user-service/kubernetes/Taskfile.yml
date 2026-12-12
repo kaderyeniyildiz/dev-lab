@@ -1,6 +1,8 @@
 
 version: '3'
 
+dotenv: ['../.env']
+
 vars:
   CLUSTER_NAME: dev-lab
   KIND_CONFIG: config/kind-config.yml
@@ -53,10 +55,10 @@ tasks:
   # https://localhost:19443/#!/1/kubernetes/dashboard
 
   # Status
-  status:
-    desc: Check DevLab resources
+  resources:
+    desc: List all DevLab Kubernetes resources
     cmds:
-      - kubectl get all -n devlab
+      - kubectl get all,pvc,configmap,secret -n devlab
 
   # Traefik
   traefik:install:
@@ -71,6 +73,11 @@ tasks:
     cmds:
       - kubectl get pods,svc -n traefik
 
+  traefik:api-resources:
+    desc: List Traefik Kubernetes API resources
+    cmds:
+      - kubectl api-resources | grep traefik.io/v
+
   traefik:forward:
     desc: Access Traefik locally
     cmds:
@@ -81,6 +88,11 @@ tasks:
     desc: Deploy PostgreSQL to Kubernetes
     cmds:
       - kubectl apply -f postgresql/postgres.yml
+
+  postgres:secret:
+    desc: Apply PostgreSQL Secret using .env variables
+    cmds:
+      - envsubst < postgresql/secret.yml | kubectl apply -f -
 
   postgres:status:
     desc: Check PostgreSQL resources
@@ -109,6 +121,11 @@ tasks:
       - kubectl apply -f user-service/deployment.yml
       - kubectl apply -f user-service/service.yml
 
+  user-service:restart:
+    desc: Restart User Service
+    cmds:
+      - kubectl rollout restart deployment/user-service -n devlab
+
   user-service:status:
     desc: Check User Service resources
     cmds:
@@ -118,17 +135,12 @@ tasks:
     desc: Show User Service logs
     cmds:
       - kubectl logs -n devlab deployment/user-service -f
+
   user-service:forward:
     desc: Expose User Service locally
     cmds:
       - kubectl port-forward -n devlab svc/user-service 8080:8080
-#curl http://localhost:8080/actuator/health
-
-  # Secrets
-  secrets:apply:
-    desc: Apply Kubernetes secrets
-    cmds:
-      - kubectl apply -f postgresql/secret.yml
+    #curl http://localhost:8080/actuator/health
 
   # User Service IngressRoute
   user-service:ingress:
@@ -136,12 +148,7 @@ tasks:
     cmds:
       - kubectl apply -f user-service/ingressroute.yml
 
-  # Port Forwarding
-  # user-service:forward:
-  # traefik:forward:
-  # portainer:forward:
-  # postgres:forward
-
+  #cluster stop and start
   cluster:stop:
     desc: Stop all Kind cluster nodes
     cmds:
@@ -152,4 +159,23 @@ tasks:
     cmds:
       - docker start dev-lab-control-plane dev-lab-worker dev-lab-worker2
 
-  #cluster:status:
+  # Port Forwarding
+  # user-service:forward:
+  # traefik:forward:
+  # portainer:forward:
+  # postgres:forward
+
+  # Kubernetes
+  kubernetes:crds:
+    desc: List Kubernetes Custom Resource Definitions
+    cmds:
+      - kubectl get crds
+includes:
+  trivy-operator:
+    taskfile: ./trivy-operator/Taskfile.yml
+    dir: ./trivy-operator
+    # task trivy-operator:install
+
+  cloudnative-pg:
+    taskfile: ./cloudnative-pg/Taskfile.yml
+    dir: ./cloudnative-pg

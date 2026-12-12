@@ -1,0 +1,56 @@
+
+version: '3'
+
+tasks:
+  namespace:
+    desc: Create CloudNativePG namespace
+    cmds:
+      - kubectl apply -f namespace.yml
+
+  install:
+    desc: Install CloudNativePG Operator
+    cmds:
+      - helm repo add cnpg https://cloudnative-pg.github.io/charts
+      - helm repo update
+      - |
+        helm upgrade --install cnpg cnpg/cloudnative-pg \
+          --namespace cnpg-system \
+          --create-namespace
+
+  cluster:
+    desc: Deploy minimal PostgreSQL cluster
+    cmds:
+      - kubectl apply -f cluster.cnpg-minimal.yml
+
+  status:
+    desc: Check CloudNativePG resources
+    cmds:
+      - kubectl get pods,svc,pvc -n devlab-cnpg
+      - kubectl get clusters -n devlab-cnpg
+
+  operator:status:
+    desc: Check CloudNativePG Operator
+    cmds:
+      - kubectl get pods -n cnpg-system
+
+  cluster:delete:
+    desc: Delete CloudNativePG PostgreSQL cluster and namespace
+    cmds:
+      - kubectl delete namespace devlab-cnpg --ignore-not-found=true
+
+  operator:uninstall:
+    desc: Uninstall CloudNativePG Operator
+    cmds:
+      - helm uninstall cnpg -n cnpg-system
+
+  namespace:delete:
+    desc: Delete CloudNativePG Operator namespace
+    cmds:
+      - kubectl delete namespace cnpg-system --ignore-not-found=true
+
+  uninstall:
+    desc: Remove CloudNativePG cluster and operator
+    cmds:
+      - task: cluster:delete
+      - task: operator:uninstall
+      - task: namespace:delete
