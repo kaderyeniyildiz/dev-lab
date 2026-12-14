@@ -114,6 +114,34 @@ tasks:
     cmds:
       - kubectl get pods,pvc,svc -n devlab
 
+  # Kafka UI
+  kafka-ui:deploy:
+    desc: Deploy Kafka UI to Kubernetes
+    cmds:
+      - kubectl apply -f kafka-ui/deployment.yml
+      - kubectl apply -f kafka-ui/service.yml
+
+  kafka-ui:status:
+    desc: Check Kafka UI resources
+    cmds:
+      - kubectl get pods,svc -n devlab -l app=kafka-ui
+
+  kafka-ui:logs:
+    desc: Show Kafka UI logs
+    cmds:
+      - kubectl logs -n devlab deployment/kafka-ui -f
+
+  kafka-ui:port-forward:
+    desc: Access Kafka UI at http://localhost:8081
+    cmds:
+      - kubectl port-forward svc/kafka-ui 8081:8080 -n devlab
+
+  kafka-ui:delete:
+    desc: Delete Kafka UI resources
+    cmds:
+      - kubectl delete -f kafka-ui/deployment.yml --ignore-not-found=true
+      - kubectl delete -f kafka-ui/service.yml --ignore-not-found=true
+
   # User Service
   user-service:deploy:
     desc: Deploy User Service to Kubernetes
@@ -160,9 +188,9 @@ tasks:
       - docker start dev-lab-control-plane dev-lab-worker dev-lab-worker2
 
   # Port Forwarding
-  # user-service:forward:
-  # traefik:forward:
-  # portainer:forward:
+  # user-service:forward
+  # traefik:forward
+  # portainer:forward
   # postgres:forward
 
   # Kubernetes
@@ -179,3 +207,7 @@ includes:
   cloudnative-pg:
     taskfile: ./cloudnative-pg/Taskfile.yml
     dir: ./cloudnative-pg
+
+  tilt:
+    taskfile: ./tilt/Taskfile.yml
+    dir: ./tilt

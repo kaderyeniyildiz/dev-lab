@@ -1,0 +1,69 @@
+
+version: '3'
+
+vars:
+  RELEASE: user-service
+  NAMESPACE: devlab
+  CHART: .
+  VALUES: values-development.yaml
+
+tasks:
+  lint:
+    desc: Lint Helm chart
+    cmds:
+      - helm lint {{.CHART}} -f {{.VALUES}}
+
+  template:
+    desc: Render Kubernetes manifests
+    cmds:
+      - helm template {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} -f {{.VALUES}}
+
+  validate:
+    desc: Validate rendered manifests against Kubernetes API
+    cmds:
+      - helm template {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} -f {{.VALUES}} | kubectl apply --dry-run=server -f -
+
+  install:
+    desc: Install user-service Helm release
+    cmds:
+      - helm install {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} -f {{.VALUES}}
+
+  upgrade:
+    desc: Upgrade user-service Helm release
+    cmds:
+      - helm upgrade {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} -f {{.VALUES}}
+
+  deploy:
+    desc: Install or upgrade user-service
+    cmds:
+      - helm upgrade --install {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} --create-namespace -f {{.VALUES}}
+
+  status:
+    desc: Check Helm release status
+    cmds:
+      - helm status {{.RELEASE}} -n {{.NAMESPACE}}
+
+  list:
+    desc: List Helm releases in namespace
+    cmds:
+      - helm list -n {{.NAMESPACE}}
+
+  history:
+    desc: Show Helm release history
+    cmds:
+      - helm history {{.RELEASE}} -n {{.NAMESPACE}}
+
+  rollback:
+    desc: Rollback to previous Helm release revision
+    cmds:
+      - helm rollback {{.RELEASE}} 0 -n {{.NAMESPACE}}
+
+  uninstall:
+    desc: Uninstall user-service Helm release
+    cmds:
+      - helm uninstall {{.RELEASE}} -n {{.NAMESPACE}}
+
+  diff:
+    desc: Preview changes between current release and chart
+    cmds:
+      - helm diff upgrade {{.RELEASE}} {{.CHART}} -n {{.NAMESPACE}} -f {{.VALUES}}
