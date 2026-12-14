@@ -1,0 +1,7 @@
+version: "3"
+
+tasks:
+  tilt-up:
+    desc: Start user-service using Tilt
+    cmds:
+      - tilt up

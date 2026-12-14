@@ -7,7 +7,8 @@
     "kind@latest",
     "kubectl@latest",
     "kubernetes-helm@latest",
-    "go-task@latest"
+    "go-task@latest",
+    "tilt@latest"
   ],
   "shell": {
     "init_hook": [

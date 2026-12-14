@@ -239,6 +239,44 @@
           "store_path": "/nix/store/g0ljfwiz0rv3cik20kg5ky6ipsmdmwjc-maven-3.10.2"
         }
       }
+    },
+    "tilt@latest": {
+      "last_modified": "2026-12-10T05:00:50Z",
+      "resolved": "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824#tilt",
+      "source": "devbox-search",
+      "version": "0.37.7",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/y49rjwyc7v8spn9azvfpdrg7shi8pyaf-tilt-0.37.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/y49rjwyc7v8spn9azvfpdrg7shi8pyaf-tilt-0.37.7"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/d2y4ls5mzbp917kqw86sdjxrawl1ny0k-tilt-0.37.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/d2y4ls5mzbp917kqw86sdjxrawl1ny0k-tilt-0.37.7"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/8v3msrgr290rn3jpc64l0i9qq20767if-tilt-0.37.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/8v3msrgr290rn3jpc64l0i9qq20767if-tilt-0.37.7"
+        }
+      }
     }
   }
 }
