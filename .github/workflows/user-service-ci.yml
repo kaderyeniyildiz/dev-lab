@@ -40,12 +40,12 @@ jobs:
             user-service:
               - 'user-service/src/**'
               - 'user-service/pom.xml'
-              - 'user-service/docker/**'
               - 'user-service/config/**'
               - 'user-service/*.yml'
               - 'user-service/*.yaml'
               - 'pom.xml'
               - '.github/workflows/user-service-ci.yml'
+
   # 2. Build, Test, Scan and Push
   build-test-scan-push:
     name: Build, Test, Scan and Push
