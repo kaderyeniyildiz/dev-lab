@@ -10,7 +10,7 @@ spec:
   source:
     git:
       url: https://github.com/kaderyeniyildiz/dev-lab.git
-      path: user-service/kubernetes/user-service
+      path: user-service/kubernetes/deployment/multi-environment/kluctl-gitops/user-service
 
   target: dev
   context: default

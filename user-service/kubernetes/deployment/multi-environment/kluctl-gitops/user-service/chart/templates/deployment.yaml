@@ -26,6 +26,8 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: {{ .Values.application.profile | quote }}
+            - name: SPRING_DATASOURCE_URL
+              value: {{ .Values.database.url | quote }}
 
             - name: DB_USERNAME
               valueFrom:

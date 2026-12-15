@@ -1,0 +1,5 @@
+helmChart:
+  path: ../chart
+  releaseName: user-service
+  namespace: devlab
+  output: helm-rendered.yaml

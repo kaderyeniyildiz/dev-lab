@@ -27,6 +27,8 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: dev
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres:5432/devlab
             - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:

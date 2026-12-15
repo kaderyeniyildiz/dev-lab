@@ -4,8 +4,8 @@ version: '3'
 vars:
   RELEASE: user-service
   NAMESPACE: devlab
-  CHART: .
-  VALUES: values-development.yaml
+  CHART: chart
+  VALUES: chart/values-development.yaml
 
 tasks:
   lint:
