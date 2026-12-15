@@ -1,0 +1,19 @@
+apiVersion: gitops.kluctl.io/v1beta1
+kind: KluctlDeployment
+metadata:
+  name: user-service
+  namespace: kluctl-gitops
+
+spec:
+  interval: 5m
+
+  source:
+    git:
+      url: https://github.com/kaderyeniyildiz/dev-lab.git
+      path: user-service/kubernetes/user-service
+
+  target: dev
+  context: default
+
+  prune: true
+  delete: true

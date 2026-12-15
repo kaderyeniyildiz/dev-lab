@@ -153,3 +153,97 @@ kubectl port-forward -n devlab svc/postgres 5433:5432
 ```
 
 Stop port-forwarding with `Ctrl + C`.
+
+
+## 7. User Service Deployment Approaches
+
+The User Service Kubernetes configurations are organized into separate directories based on their deployment approach.
+
+### Directory Structure
+
+```text
+kubernetes/
+├── README.md
+│
+├── user-service/
+│   ├── deployment.yml
+│   ├── service.yml
+│   └── ingressroute.yml
+│
+├── user-service-helm/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   ├── values-development.yaml
+│   └── templates/
+│
+└── deployment/
+    ├── README.md
+    ├── Taskfile.yml
+    ├── github-actions/
+    │   └── Taskfile.yml
+    └── kluctl-gitops/
+        ├── .kluctl.yaml
+        ├── deployment.yaml
+        ├── Taskfile.yml
+        ├── namespaces/
+        └── clusters/
+```
+
+### Standard Kubernetes Manifests
+
+The `user-service/` directory contains standard Kubernetes YAML manifests:
+
+- Deployment
+- Service
+- IngressRoute
+
+These manifests are currently used for local development with Tilt.
+
+### Helm Chart
+
+The `user-service-helm/` directory contains a Helm Chart for managing User Service deployments across multiple environments.
+
+Environment-specific configuration is maintained using separate values files.
+
+| Values file | Environment |
+|---|---|
+| `values.yaml` | Default configuration |
+| `values-development.yaml` | Development |
+
+Additional environment configurations, such as staging and production, can be added when needed.
+
+Common Helm commands:
+
+```bash
+helm lint ./user-service-helm
+
+helm template user-service ./user-service-helm \
+  -n devlab \
+  -f ./user-service-helm/values-development.yaml
+
+helm upgrade --install user-service ./user-service-helm \
+  -n devlab \
+  --create-namespace \
+  -f ./user-service-helm/values-development.yaml
+```
+
+### Deployment and GitOps
+
+The `deployment/` directory contains CI/CD and GitOps learning examples.
+
+- `Taskfile.yml`: Main Taskfile that includes other Taskfiles.
+- `github-actions/`: Helper tasks for generating version tags and updating image tags in Kubernetes manifests.
+- `kluctl-gitops/`: GitOps configuration using Kluctl.
+
+The main GitHub Actions CI workflow remains in:
+
+`.github/workflows/user-service-ci.yml`
+
+### Deployment Notes
+
+- Tilt is currently used for local development.
+- Standard Kubernetes manifests and Helm Chart are maintained separately.
+- Helm is intended for learning multi-environment deployments.
+- Kluctl is intended for learning GitOps workflows.
+- Helm and Kluctl configurations are not currently part of the active deployment workflow.
+- Avoid managing the same Kubernetes resources simultaneously with multiple deployment tools.
