@@ -9,6 +9,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Docker image SHA to promote to production"
+        required: true
+        type: string
 
 permissions:
   contents: read
