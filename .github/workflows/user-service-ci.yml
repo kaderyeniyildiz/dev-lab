@@ -42,6 +42,13 @@ jobs:
               - '!user-service/kubernetes/**'
               - 'pom.xml'
               - '.github/workflows/user-service-ci.yml'
+      - name: Debug changed files
+        env:
+          FILTER_OUTPUT: ${{ steps.filter.outputs.changes }}
+          USER_SERVICE_CHANGED: ${{ steps.filter.outputs.user-service }}
+        run: |
+          echo "Changed files: $FILTER_OUTPUT"
+          echo "User service changed: $USER_SERVICE_CHANGED"
 
   # 2. Build, Test, Scan and Push
   build-test-scan-push:
