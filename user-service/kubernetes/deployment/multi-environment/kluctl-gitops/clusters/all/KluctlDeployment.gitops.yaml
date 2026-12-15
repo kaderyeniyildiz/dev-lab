@@ -9,12 +9,12 @@ spec:
 
   source:
     git:
-      url: https://github.com/kaderyeniyildiz/dev-lab.git
+      url: https://github.com/kaderyiyildiz/dev-lab.git
       path: user-service/kubernetes/deployment/multi-environment/kluctl-gitops
 
-  target: dev
+  target: "{{ args.cluster_name }}"
   args:
-    cluster_name: dev
+    cluster_name: "{{ args.cluster_name }}"
 
   context: default
   prune: true

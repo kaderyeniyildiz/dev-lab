@@ -4,6 +4,11 @@ targets:
     args:
       cluster_name: dev
 
+  - name: prod
+    context: kind-dev-lab
+    args:
+      cluster_name: prod
+
 args:
   - name: cluster_name
 
