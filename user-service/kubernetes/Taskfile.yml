@@ -1,4 +1,3 @@
-
 version: '3'
 
 dotenv: ['../.env']
@@ -192,12 +191,56 @@ tasks:
   # traefik:forward
   # portainer:forward
   # postgres:forward
-
   # Kubernetes
   kubernetes:crds:
     desc: List Kubernetes Custom Resource Definitions
     cmds:
       - kubectl get crds
+
+  # --------------------------------------------------
+  # Kubernetes Cluster and Node Management
+  # --------------------------------------------------
+  cluster:nodes:
+    desc: List all Kubernetes nodes
+    cmds:
+      - kubectl get nodes -o wide
+
+  cluster:pods:
+    desc: List pods across all namespaces with node information
+    cmds:
+      - kubectl get pods -A -o wide
+
+  cluster:node-details:
+    desc: Describe a Kubernetes node
+    requires:
+      vars: [ NODE ]
+    cmds:
+      - kubectl describe node {{.NODE}}
+    # task cluster:node-details NODE=dev-lab-worker
+
+  cluster:cordon:
+    desc: Mark a node as unschedulable
+    requires:
+      vars: [ NODE ]
+    cmds:
+      - kubectl cordon {{.NODE}}
+    # task cluster:cordon NODE=dev-lab-worker
+
+  cluster:drain:
+    desc: Drain pods from a node
+    requires:
+      vars: [ NODE ]
+    cmds:
+      - kubectl drain {{.NODE}} --ignore-daemonsets
+
+  cluster:uncordon:
+    desc: Mark a node as schedulable
+    requires:
+      vars: [ NODE ]
+    cmds:
+      - kubectl uncordon {{.NODE}}
+    # task cluster:uncordon NODE=dev-lab-worker
+
 includes:
   trivy-operator:
     taskfile: ./trivy-operator/Taskfile.yml

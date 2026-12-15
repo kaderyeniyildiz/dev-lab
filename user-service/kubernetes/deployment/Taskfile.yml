@@ -1,0 +1,12 @@
+version: "3"
+
+includes:
+  github-actions:
+    taskfile: ./github-actions/Taskfile.yml
+    dir: ./github-actions
+  # task github-actions:generate-version-tag
+  # task github-actions:update-image-tag NEW_TAG=1.0.0
+
+  kluctl-gitops:
+    taskfile: ./multi-environment/kluctl-gitops/Taskfile.yml
+    dir: ./kluctl-gitops

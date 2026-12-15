@@ -5,10 +5,12 @@
     "jdk@25",
     "maven@latest",
     "kind@latest",
+    "kluctl@latest",
     "kubectl@latest",
     "kubernetes-helm@latest",
     "go-task@latest",
-    "tilt@latest"
+    "tilt@latest",
+    "yq-go@latest"
   ],
   "shell": {
     "init_hook": [

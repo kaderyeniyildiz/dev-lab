@@ -5,3 +5,8 @@ tasks:
     desc: Start user-service using Tilt
     cmds:
       - tilt up
+
+  tilt-down:
+    desc: Start user-service using Tilt
+    cmds:
+      - tilt down
