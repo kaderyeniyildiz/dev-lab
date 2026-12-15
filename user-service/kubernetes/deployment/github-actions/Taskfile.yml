@@ -21,7 +21,12 @@ tasks:
       - check-new-tag-var
     cmds:
       - |
-        FILE="{{.TASKFILE_DIR}}/../user-service/deployment.yml"
+        FILE="{{.TASKFILE_DIR}}/../../user-service/deployment.yml"
+
+        if [ ! -f "$FILE" ]; then
+          echo "Deployment file not found: $FILE"
+          exit 1
+        fi
 
         perl -i -pe 's|(^\s*image:\s*kaderyeniyildiz/user-service:)[^\s]+(\s+# USER_SERVICE_IMAGE_TAG)|${1}{{.NEW_TAG}}${2}|' "$FILE"
 

@@ -17,4 +17,4 @@ tasks:
 
   port-forward-webui:
     cmds:
-      - kubectl -n kluctl-system port-forward svc/kluctl-webui 8080:80
+      - kubectl -n kluctl-system port-forward svc/kluctl-webui 8081:8080

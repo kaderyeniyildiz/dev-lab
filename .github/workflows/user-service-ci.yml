@@ -11,8 +11,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pull-requests: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: user-service-${{ github.workflow }}-${{ github.ref }}
@@ -39,6 +39,7 @@ jobs:
           filters: |
             user-service:
               - 'user-service/**'
+              - '!user-service/kubernetes/**'
               - 'pom.xml'
               - '.github/workflows/user-service-ci.yml'
 
@@ -112,6 +113,48 @@ jobs:
 
           docker tag user-service:ci ${{ vars.DOCKERHUB_USERNAME }}/user-service:latest
           docker push ${{ vars.DOCKERHUB_USERNAME }}/user-service:latest
+
+  update-tags:
+    name: Update Kubernetes Image Tag
+    runs-on: ubuntu-26.04
+    needs: [changes, build-test-scan-push]
+
+    if: github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      needs.build-test-scan-push.result == 'success'
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+
+      - name: Install Task
+        uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+
+      - name: Update User Service image tag
+        working-directory: user-service/kubernetes/deployment
+        run: |
+          task github-actions:update-image-tag NEW_TAG=${GITHUB_SHA}
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.DEV_LAB_GITHUB_TOKEN }}
+          base: main
+          branch: update-user-service-image-tag
+          delete-branch: true
+          commit-message: "chore: update User Service image tag"
+          title: "chore: update User Service image to ${{ github.sha }}"
+          body: |
+            This PR updates the User Service Kubernetes deployment
+            to use the Docker image built from commit:
+
+            ${{ github.sha }}
 
   # 3. Stable required check for GitHub Ruleset
   ci:
