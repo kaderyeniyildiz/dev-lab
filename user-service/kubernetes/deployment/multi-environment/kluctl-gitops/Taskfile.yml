@@ -4,14 +4,14 @@ tasks:
   deploy:
     desc: Deploy Kluctl GitOps configuration
     cmds:
-      - kluctl deploy -t dev
+      - kluctl deploy -t development
     #kubectl get deployment user-service -n devlab \
     #  -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
 
   diff:
     desc: Preview deployment changes
     cmds:
-      - kluctl diff -t dev
+      - kluctl diff -t development
 
   get-webui-password:
     cmds:
