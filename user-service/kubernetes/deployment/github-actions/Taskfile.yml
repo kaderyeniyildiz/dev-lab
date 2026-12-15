@@ -1,3 +1,4 @@
+
 version: "3"
 
 tasks:
@@ -16,19 +17,33 @@ tasks:
         fi
 
   update-image-tag:
-    desc: Update User Service Helm image tag
+    desc: Update development Helm image tag
     deps:
       - check-new-tag-var
+    vars:
+      FILE: "{{.TASKFILE_DIR}}/../multi-environment/kluctl-gitops/user-service/helm/helm-values-development.yaml"
     cmds:
       - |
-        FILE="{{.TASKFILE_DIR}}/../multi-environment/kluctl-gitops/user-service/helm/helm-values.yaml"
-
-        if [ ! -f "$FILE" ]; then
-          echo "Helm values file not found: $FILE"
+        if [ ! -f "{{.FILE}}" ]; then
+          echo "Helm values file not found: {{.FILE}}"
           exit 1
         fi
 
-        yq -i '.image.tag = "{{.NEW_TAG}}"' "$FILE"
+        yq -i '.image.tag = "{{.NEW_TAG}}"' "{{.FILE}}"
+        echo "Updated development image tag to {{.NEW_TAG}}"
 
-        echo "Updated User Service image tag to {{.NEW_TAG}}"
+  update-production-image-tag:
+    desc: Update production Helm image tag
+    deps:
+      - check-new-tag-var
+    vars:
+      FILE: "{{.TASKFILE_DIR}}/../multi-environment/kluctl-gitops/user-service/helm/helm-values-production.yaml"
+    cmds:
+      - |
+        if [ ! -f "{{.FILE}}" ]; then
+          echo "Helm values file not found: {{.FILE}}"
+          exit 1
+        fi
 
+        yq -i '.image.tag = "{{.NEW_TAG}}"' "{{.FILE}}"
+        echo "Updated production image tag to {{.NEW_TAG}}"

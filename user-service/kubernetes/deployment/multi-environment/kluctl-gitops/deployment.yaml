@@ -1,2 +1,4 @@
 deployments:
-  - path: helm
+  - path: namespaces
+  - barrier: true
+  - include: clusters

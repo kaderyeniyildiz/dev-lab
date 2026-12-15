@@ -1,5 +1,10 @@
 targets:
   - name: dev
     context: kind-dev-lab
+    args:
+      cluster_name: dev
 
-discriminator: user-service-dev
+args:
+  - name: cluster_name
+
+discriminator: gitops-{{ args.cluster_name | slugify }}

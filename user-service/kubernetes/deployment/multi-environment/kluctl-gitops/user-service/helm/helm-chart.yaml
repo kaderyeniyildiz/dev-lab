@@ -1,5 +1,5 @@
 helmChart:
   path: ../chart
   releaseName: user-service
-  namespace: devlab
+  namespace: "{{ 'devlab-prod' if args.environment == 'production' else 'devlab' }}"
   output: helm-rendered.yaml

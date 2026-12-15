@@ -1,5 +1,16 @@
 targets:
-  - name: dev
+  - name: development
     context: kind-dev-lab
+    args:
+      environment: development
 
-discriminator: user-service-dev
+  - name: production
+    context: kind-dev-lab
+    #context: production-cluster
+    args:
+      environment: production
+
+args:
+  - name: environment
+
+discriminator: user-service-{{ target.name }}

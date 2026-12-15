@@ -5,6 +5,8 @@ tasks:
     desc: Deploy Kluctl GitOps configuration
     cmds:
       - kluctl deploy -t dev
+    #kubectl get deployment user-service -n devlab \
+    #  -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
 
   diff:
     desc: Preview deployment changes
@@ -18,3 +20,6 @@ tasks:
   port-forward-webui:
     cmds:
       - kubectl -n kluctl-system port-forward svc/kluctl-webui 8081:8080
+
+# kubectl port-forward svc/user-service 8082:8080 -n devlab-prod
+# kubectl port-forward svc/user-service 8080:8080 -n devlab
