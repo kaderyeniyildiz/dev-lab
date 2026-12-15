@@ -11,8 +11,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  pull-requests: read
 
 concurrency:
   group: user-service-${{ github.workflow }}-${{ github.ref }}
@@ -117,8 +117,8 @@ jobs:
           docker tag user-service:ci ${{ vars.DOCKERHUB_USERNAME }}/user-service:latest
           docker push ${{ vars.DOCKERHUB_USERNAME }}/user-service:latest
 
-  update-tags:
-    name: Update Kubernetes Image Tag
+  update-development-tag:
+    name: Update Development Image Tag
     runs-on: ubuntu-26.04
     needs: [changes, build-test-scan-push]
 
@@ -160,6 +160,60 @@ jobs:
             to use the Docker image built from commit:
 
             ${{ github.sha }}
+
+  promote-production:
+    name: Promote User Service to Production
+    runs-on: ubuntu-26.04
+
+    if: github.event_name == 'workflow_dispatch'
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Validate image tag
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          if [[ ! "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "A valid 40-character Git SHA is required."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Install Task
+        uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+
+      - name: Update Production Image Tag
+        working-directory: user-service/kubernetes/deployment
+        env:
+          IMAGE_TAG: ${{ inputs.image_tag }}
+        run: |
+          task github-actions:update-production-image-tag NEW_TAG="$IMAGE_TAG"
+
+      - name: Create Production Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.DEV_LAB_GITHUB_TOKEN }}
+          base: main
+          branch: update-user-service-production-image-tag
+          delete-branch: true
+          commit-message: "chore: promote User Service image to production"
+          title: "chore: promote User Service image ${{ inputs.image_tag }} to production"
+          body: |
+            This PR promotes the tested User Service Docker image to production.
+
+            Image tag:
+            ${{ inputs.image_tag }}
+
+            Development testing should be completed before merging.
 
   # 3. Stable required check for GitHub Ruleset
   ci:
