@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: kaderyeniyildiz/user-service:1.0.0 # USER_SERVICE_IMAGE_TAG
+          image: kaderyeniyildiz/user-service:8a7c981e4b8ad632c77d246f0009f13e7755ea9f # USER_SERVICE_IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
