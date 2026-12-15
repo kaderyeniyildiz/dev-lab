@@ -1,20 +1,15 @@
 replicaCount: 1
-
 image:
-  tag: "19cf430865db91373c93630cdfd866556336cfe9"
-
+  tag: "bae86059728944dbd27330abb907626cc3725e52"
 application:
   profile: prod
-
 database:
   url: jdbc:postgresql://postgres.devlab.svc.cluster.local:5432/devlab
   secretName: postgres-secret
   usernameKey: POSTGRES_USER
   passwordKey: POSTGRES_PASSWORD
-
 kafka:
   bootstrapServers: kafka.devlab.svc.cluster.local:9092
-
 ingressRoute:
   enabled: true
   host: user-service-prod.localhost
