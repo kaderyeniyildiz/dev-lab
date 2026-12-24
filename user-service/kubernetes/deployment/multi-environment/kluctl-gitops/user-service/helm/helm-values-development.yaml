@@ -1,6 +1,6 @@
 replicaCount: 1
 image:
-  tag: "bae86059728944dbd27330abb907626cc3725e52"
+  tag: "4b33ecfad32e7c0e9ca17b0fc5866356f340d54b"
 application:
   profile: dev
 database:
