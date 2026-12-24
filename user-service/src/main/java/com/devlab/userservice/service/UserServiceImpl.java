@@ -101,7 +101,7 @@ public class UserServiceImpl implements UserService {
                                   .orElseThrow(() -> new UserNotFoundException(id));
 
         if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            LOGGER.warn("Invalid current password for user id: {}", id);
+            LOGGER.warn("Test Invalid current password for user id: {}", id);
             throw new InvalidCurrentPasswordException();
         }
 
