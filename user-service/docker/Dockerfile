@@ -26,7 +26,8 @@ FROM eclipse-temurin:25-jre
 RUN apt-get update && \
     apt-get upgrade -y && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    rm -f /usr/bin/pebble
 
 WORKDIR /app
 
